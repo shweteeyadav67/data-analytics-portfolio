@@ -1,0 +1,76 @@
+qno,perspective,difficulty,concept,question,SQL_File
+1,Health and Life Expectancy,Easy,Basic SELECT,List the first 20 country-year records with life expectancy.,Q01.sql
+2,Health and Life Expectancy,Easy,Basic WHERE,Which observations have life expectancy below 50 years?,Q02.sql
+3,Health and Life Expectancy,Easy,Basic WHERE,Which countries had life expectancy above 75 years in 2007?,Q03.sql
+4,Health and Life Expectancy,Easy,DISTINCT / ORDER BY,Which observation years are present in the 500-row dataset?,Q04.sql
+5,Health and Life Expectancy,Easy,ORDER BY,Which 20 observations have the highest life expectancy in the dataset?,Q05.sql
+6,Health and Life Expectancy,Medium,GROUP BY / Aggregation,What is the average life expectancy for each continent?,Q06.sql
+7,Health and Life Expectancy,Medium,GROUP BY / Aggregation,How did average life expectancy change across the ten observation years?,Q07.sql
+8,Health and Life Expectancy,Medium,GROUP BY / Aggregation,What was average life expectancy by continent in 2007?,Q08.sql
+9,Health and Life Expectancy,Medium,GROUP BY / HAVING,Which countries had an average life expectancy below 55 years across the sampled period?,Q09.sql
+10,Health and Life Expectancy,Medium,GROUP BY / CASE,"How many observations fall into low, middle, and high life-expectancy bands?",Q10.sql
+11,Health and Life Expectancy,Difficult,Window Function,Rank the 50 countries by life expectancy in 2007.,Q11.sql
+12,Health and Life Expectancy,Difficult,Window Function,Show the change in life expectancy from the previous observation for each country.,Q12.sql
+13,Health and Life Expectancy,Difficult,CTE,Which countries were below the global sample average life expectancy in 2007?,Q13.sql
+14,Health and Life Expectancy,Difficult,VIEW,Use the development-profile view to compare life-expectancy bands by continent.,Q14.sql
+15,Health and Life Expectancy,Difficult,Window Function,Calculate a three-observation moving average of life expectancy for each country.,Q15.sql
+16,Economic Prosperity and Development,Easy,Basic WHERE,"Which 2007 country records had GDP per capita above 20,000?",Q16.sql
+17,Economic Prosperity and Development,Easy,Basic WHERE,"Which observations had GDP per capita below 1,000?",Q17.sql
+18,Economic Prosperity and Development,Easy,ORDER BY,Which 20 observations have the highest GDP per capita?,Q18.sql
+19,Economic Prosperity and Development,Easy,Basic WHERE,"Which European countries had GDP per capita above 25,000 in 2007?",Q19.sql
+20,Economic Prosperity and Development,Easy,Basic WHERE,"Which 2007 records had GDP per capita between 5,000 and 15,000?",Q20.sql
+21,Economic Prosperity and Development,Medium,GROUP BY / Aggregation,What is the average GDP per capita for each continent?,Q21.sql
+22,Economic Prosperity and Development,Medium,GROUP BY / Aggregation,How did average GDP per capita change over the ten observation years?,Q22.sql
+23,Economic Prosperity and Development,Medium,GROUP BY / Aggregation,What are the minimum and maximum GDP-per-capita values for each continent?,Q23.sql
+24,Economic Prosperity and Development,Medium,GROUP BY / HAVING,"Which continents had average GDP per capita above 5,000 across the sampled period?",Q24.sql
+25,Economic Prosperity and Development,Medium,Subquery / Aggregation,Which countries had average GDP per capita above the overall dataset average?,Q25.sql
+26,Economic Prosperity and Development,Difficult,Window Function,Rank countries by 2007 GDP per capita within each continent.,Q26.sql
+27,Economic Prosperity and Development,Difficult,CTE,Which countries recorded the largest GDP-per-capita increase from 1962 to 2007?,Q27.sql
+28,Economic Prosperity and Development,Difficult,VIEW / Window Function,Use the continent-year summary view to identify the highest-GDP continent in each year.,Q28.sql
+29,Economic Prosperity and Development,Difficult,Window Function,Calculate each country’s change in GDP per capita from the previous observation.,Q29.sql
+30,Economic Prosperity and Development,Difficult,Window Function,Divide countries into 2007 GDP-per-capita quartiles.,Q30.sql
+31,Population Scale and Growth,Easy,Basic WHERE,Which countries had populations above 50 million in 2007?,Q31.sql
+32,Population Scale and Growth,Easy,Basic WHERE,Which observations had populations below one million?,Q32.sql
+33,Population Scale and Growth,Easy,ORDER BY,Which 20 countries had the largest populations in 2007?,Q33.sql
+34,Population Scale and Growth,Easy,Basic WHERE,Which countries had populations between 5 million and 20 million in 2007?,Q34.sql
+35,Population Scale and Growth,Easy,Basic WHERE,What were the 2007 population records for Asian countries?,Q35.sql
+36,Population Scale and Growth,Medium,GROUP BY / Aggregation,What was the total sampled population of each continent in 2007?,Q36.sql
+37,Population Scale and Growth,Medium,GROUP BY / Aggregation,What is the average country population for each continent across the sampled period?,Q37.sql
+38,Population Scale and Growth,Medium,JOIN,How did each country’s population change between 1962 and 2007?,Q38.sql
+39,Population Scale and Growth,Medium,GROUP BY / HAVING,Which continents had a sampled 2007 population above 100 million?,Q39.sql
+40,Population Scale and Growth,Medium,GROUP BY / CASE,"How many 2007 countries fall into small, medium, and large population bands?",Q40.sql
+41,Population Scale and Growth,Difficult,Window Function,Rank 2007 country populations within each continent.,Q41.sql
+42,Population Scale and Growth,Difficult,CTE,Which countries had the highest percentage population growth from 1962 to 2007?,Q42.sql
+43,Population Scale and Growth,Difficult,Window Function,Calculate the change in population from each country’s previous observation.,Q43.sql
+44,Population Scale and Growth,Difficult,Window Function,What share of each continent’s 2007 sampled population belongs to each country?,Q44.sql
+45,Population Scale and Growth,Difficult,VIEW,Use the country-progress view to identify the largest absolute population increases.,Q45.sql
+46,Regional Inequality and Country Comparison,Easy,Basic WHERE,Show the 2007 development records for African countries.,Q46.sql
+47,Regional Inequality and Country Comparison,Easy,Basic WHERE,Which countries in the Americas had life expectancy below 70 years in 2007?,Q47.sql
+48,Regional Inequality and Country Comparison,Easy,Basic SELECT,List country names with their continent and ISO codes.,Q48.sql
+49,Regional Inequality and Country Comparison,Easy,Basic WHERE,"Which 2007 countries had GDP per capita above 10,000 but life expectancy below 75 years?",Q49.sql
+50,Regional Inequality and Country Comparison,Easy,LIKE Filter,Which sampled country names begin with the letter B?,Q50.sql
+51,Regional Inequality and Country Comparison,Medium,GROUP BY / Aggregation,What were the average 2007 life expectancy and GDP per capita values for each continent?,Q51.sql
+52,Regional Inequality and Country Comparison,Medium,GROUP BY / Aggregation,How did Africa and Europe compare on average life expectancy and GDP per capita in 2007?,Q52.sql
+53,Regional Inequality and Country Comparison,Medium,GROUP BY / Aggregation,How many sampled countries are represented in each continent?,Q53.sql
+54,Regional Inequality and Country Comparison,Medium,GROUP BY / HAVING,"Which continent-year combinations had average life expectancy below 65 and average GDP per capita below 8,000?",Q54.sql
+55,Regional Inequality and Country Comparison,Medium,JOIN,Compare each country’s life expectancy in 1962 with its value in 2007.,Q55.sql
+56,Regional Inequality and Country Comparison,Difficult,Window Function,Rank continents by average life expectancy in 2007.,Q56.sql
+57,Regional Inequality and Country Comparison,Difficult,CTE,What was the 2007 life-expectancy gap between the highest and lowest country in each continent?,Q57.sql
+58,Regional Inequality and Country Comparison,Difficult,Window Function,Rank 2007 countries within each continent using a combined health-and-income score.,Q58.sql
+59,Regional Inequality and Country Comparison,Difficult,VIEW / JOIN,"Using the continent summary view, compare each continent’s 1962 and 2007 averages.",Q59.sql
+60,Regional Inequality and Country Comparison,Difficult,CTE / Window Function,Which 2007 countries had above-continent-average GDP per capita but below-continent-average life expectancy?,Q60.sql
+61,Long-Term Progress and Development Priorities,Easy,Basic WHERE,"Show all records from the first observation year, 1962.",Q61.sql
+62,Long-Term Progress and Development Priorities,Easy,Basic WHERE,"Show all records from the final observation year, 2007.",Q62.sql
+63,Long-Term Progress and Development Priorities,Easy,Basic WHERE,"Which 2007 countries had both life expectancy below 60 and GDP per capita below 3,000?",Q63.sql
+64,Long-Term Progress and Development Priorities,Easy,Basic WHERE,"Which 2007 countries had GDP per capita below 3,000 and populations above 20 million?",Q64.sql
+65,Long-Term Progress and Development Priorities,Easy,Basic WHERE,"Which 2007 countries had GDP per capita above 10,000 but life expectancy below 70?",Q65.sql
+66,Long-Term Progress and Development Priorities,Medium,GROUP BY / Aggregation,"What is the overall development trend by year for life expectancy, GDP per capita, and population?",Q66.sql
+67,Long-Term Progress and Development Priorities,Medium,GROUP BY / CASE,How many 2007 countries in each continent meet the high-priority health-and-income condition?,Q67.sql
+68,Long-Term Progress and Development Priorities,Medium,JOIN,How much did life expectancy improve for each country from 1962 to 2007?,Q68.sql
+69,Long-Term Progress and Development Priorities,Medium,GROUP BY / Aggregation,"What were the minimum, maximum, and overall change in life expectancy for each country?",Q69.sql
+70,Long-Term Progress and Development Priorities,Medium,CASE Expression,Classify each 2007 country into a development-priority band.,Q70.sql
+71,Long-Term Progress and Development Priorities,Difficult,VIEW / Window Function,Rank countries by improvement in life expectancy using the country-progress view.,Q71.sql
+72,Long-Term Progress and Development Priorities,Difficult,CTE / Window Function,Create a 2007 development-priority score and rank the countries requiring the most attention.,Q72.sql
+73,Long-Term Progress and Development Priorities,Difficult,Window Function,Divide 2007 countries into four development-vulnerability quartiles using the priority score.,Q73.sql
+74,Long-Term Progress and Development Priorities,Difficult,Window Function,Calculate a three-period moving average of global sample life expectancy by year.,Q74.sql
+75,Long-Term Progress and Development Priorities,Difficult,CTE / Window Function,"Create a final 2007 priority list using GDP, life-expectancy, and population rankings together.",Q75.sql

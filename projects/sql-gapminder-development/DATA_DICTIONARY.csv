@@ -1,0 +1,10 @@
+Column,Recommended SQL Server Data Type,Reason,Check / Evidence
+id,INT NOT NULL PRIMARY KEY,Unique row identifier for the 500-row practice sample.,Values 1 to 500
+country,NVARCHAR(60) NOT NULL,Country name used for country-level comparison and trend analysis.,50 distinct countries; max length 22
+continent,NVARCHAR(20) NOT NULL,Continent grouping used for regional analysis.,5 distinct values
+year,SMALLINT NOT NULL,Five-year observation year from the historical Gapminder series.,Range: 1962 to 2007; 10 observation years
+life_expectancy,"DECIMAL(6,3) NOT NULL",Life expectancy at birth in years; health-outcome measure.,Range: 36.981 to 82.603
+population,BIGINT NOT NULL,Country population for the observation year.,"Range: 65,345 to 190,010,647"
+gdp_per_capita,"DECIMAL(14,2) NOT NULL",GDP per capita in the Gapminder dataset; economic-development measure.,Range: 414.51 to 109347.87
+iso_alpha,NCHAR(3) NOT NULL,Three-letter country code supplied with the dataset.,Three-character code for every record
+iso_num,INT NOT NULL,Numeric country code supplied with the dataset.,Numeric code for every record

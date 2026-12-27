@@ -1,0 +1,76 @@
+Q,Perspective,Difficulty,Concept,Business Question
+Q01,Patient Demographics and Risk Distribution,Easy,Basic SELECT,"List the first 20 patient records with age, gender, country and diabetes risk."
+Q02,Patient Demographics and Risk Distribution,Easy,Basic WHERE,Which patients are classified as high diabetes risk?
+Q03,Patient Demographics and Risk Distribution,Easy,Basic WHERE,Which patients are aged 60 years or older?
+Q04,Patient Demographics and Risk Distribution,Easy,DISTINCT / ORDER BY,Which countries are represented in the working dataset?
+Q05,Patient Demographics and Risk Distribution,Easy,Basic WHERE,Which high-risk patients live in rural areas?
+Q06,Patient Demographics and Risk Distribution,Medium,GROUP BY / Aggregation,How many patients fall into each diabetes-risk category?
+Q07,Patient Demographics and Risk Distribution,Medium,GROUP BY / Aggregation,What is the average diabetes-risk score for each gender?
+Q08,Patient Demographics and Risk Distribution,Medium,GROUP BY / CASE,What percentage of patients in each country are high risk?
+Q09,Patient Demographics and Risk Distribution,Medium,GROUP BY / CASE,How is diabetes risk distributed across age bands?
+Q10,Patient Demographics and Risk Distribution,Medium,GROUP BY / HAVING,Which countries have at least five high-risk patients in the working file?
+Q11,Patient Demographics and Risk Distribution,Difficult,CTE / Window Function,Rank countries by the percentage of patients classified as high risk.
+Q12,Patient Demographics and Risk Distribution,Difficult,ROW_NUMBER Window Function,Who is the oldest recorded patient in each country?
+Q13,Patient Demographics and Risk Distribution,Difficult,VIEW,"Create a reusable patient profile view with age, BMI and blood-pressure bands, then summarise risk by age band."
+Q14,Patient Demographics and Risk Distribution,Difficult,Window Function,"Within each age band, rank patients by diabetes-risk score."
+Q15,Patient Demographics and Risk Distribution,Difficult,CTE / JOIN,Compare each country average risk score with the overall average risk score.
+Q16,Metabolic Indicators and Diabetes Risk,Easy,Basic WHERE,Which patients have blood glucose of 200 mg/dL or higher?
+Q17,Metabolic Indicators and Diabetes Risk,Easy,Basic WHERE,Which patients have HbA1c at or above 6.5 percent?
+Q18,Metabolic Indicators and Diabetes Risk,Easy,Basic WHERE,Which patients have fasting blood sugar at or above 126 mg/dL?
+Q19,Metabolic Indicators and Diabetes Risk,Easy,Basic WHERE,Which patients have BMI of 30 or higher?
+Q20,Metabolic Indicators and Diabetes Risk,Easy,Basic WHERE,Which patients have total cholesterol of 240 or higher?
+Q21,Metabolic Indicators and Diabetes Risk,Medium,GROUP BY / Aggregation,"What are the average glucose, HbA1c and fasting sugar values for each diabetes-risk group?"
+Q22,Metabolic Indicators and Diabetes Risk,Medium,GROUP BY / CASE,How does average HbA1c vary by BMI band?
+Q23,Metabolic Indicators and Diabetes Risk,Medium,GROUP BY / CASE,How many patients have both HbA1c at least 6.5 and fasting blood sugar at least 126?
+Q24,Metabolic Indicators and Diabetes Risk,Medium,GROUP BY / Aggregation,What are the average BMI and fasting blood sugar values by country?
+Q25,Metabolic Indicators and Diabetes Risk,Medium,GROUP BY / HAVING,Which countries have an average fasting blood sugar above 120 mg/dL?
+Q26,Metabolic Indicators and Diabetes Risk,Difficult,CTE / CASE,Which patients have the largest number of elevated metabolic markers?
+Q27,Metabolic Indicators and Diabetes Risk,Difficult,RANK Window Function,Rank patients within each country by HbA1c.
+Q28,Metabolic Indicators and Diabetes Risk,Difficult,LAG Window Function,"For each country, compare each age-ordered patient HbA1c with the previous patient record."
+Q29,Metabolic Indicators and Diabetes Risk,Difficult,VIEW,Create a metabolic profile view and return the patients with the highest metabolic burden.
+Q30,Metabolic Indicators and Diabetes Risk,Difficult,CTE / JOIN,Compare country-level glycaemic averages with country-level lipid averages.
+Q31,Lifestyle and Behavioural Risk Factors,Easy,Basic WHERE,Which patients have low physical activity?
+Q32,Lifestyle and Behavioural Risk Factors,Easy,Basic WHERE,Which patients report poor diet quality?
+Q33,Lifestyle and Behavioural Risk Factors,Easy,Basic WHERE,Which patients report high sugar intake?
+Q34,Lifestyle and Behavioural Risk Factors,Easy,Basic WHERE,Which patients sleep fewer than six hours per night?
+Q35,Lifestyle and Behavioural Risk Factors,Easy,Basic WHERE,Which patients are current smokers?
+Q36,Lifestyle and Behavioural Risk Factors,Medium,GROUP BY / Aggregation,What is the average risk score by physical-activity level?
+Q37,Lifestyle and Behavioural Risk Factors,Medium,GROUP BY / Aggregation,How does risk vary by diet quality?
+Q38,Lifestyle and Behavioural Risk Factors,Medium,GROUP BY / Aggregation,What is the average BMI and risk score by sugar-intake level?
+Q39,Lifestyle and Behavioural Risk Factors,Medium,GROUP BY / Aggregation,How does average risk score vary by smoking status?
+Q40,Lifestyle and Behavioural Risk Factors,Medium,GROUP BY / CASE,How many adverse lifestyle factors does each risk category show on average?
+Q41,Lifestyle and Behavioural Risk Factors,Difficult,CTE / CASE,Which patients have the highest combined lifestyle-risk score?
+Q42,Lifestyle and Behavioural Risk Factors,Difficult,VIEW,Create a reusable lifestyle profile view and summarise patients by lifestyle burden.
+Q43,Lifestyle and Behavioural Risk Factors,Difficult,CTE / Window Function,Rank countries by the percentage of patients with three or more adverse lifestyle factors.
+Q44,Lifestyle and Behavioural Risk Factors,Difficult,NTILE Window Function,Divide patients into four exercise-hour quartiles and compare average diabetes-risk scores.
+Q45,Lifestyle and Behavioural Risk Factors,Difficult,CTE / JOIN,Compare country lifestyle burden with country average diabetes-risk score.
+Q46,Comorbidities and Medical History,Easy,Basic WHERE,Which patients have a family history of diabetes?
+Q47,Comorbidities and Medical History,Easy,Basic WHERE,Which patients have hypertension?
+Q48,Comorbidities and Medical History,Easy,Basic WHERE,Which patients have heart disease?
+Q49,Comorbidities and Medical History,Easy,Basic WHERE,Which patients have fatty liver?
+Q50,Comorbidities and Medical History,Easy,Basic WHERE,Which patients have PCOS?
+Q51,Comorbidities and Medical History,Medium,GROUP BY / Aggregation,How does average risk score differ by family-history status?
+Q52,Comorbidities and Medical History,Medium,GROUP BY / Aggregation,How does average risk score differ by hypertension status?
+Q53,Comorbidities and Medical History,Medium,GROUP BY / CASE,How many recorded comorbidities does each risk group have on average?
+Q54,Comorbidities and Medical History,Medium,GROUP BY / CASE,How many high-risk patients have at least two recorded comorbidities?
+Q55,Comorbidities and Medical History,Medium,GROUP BY / Aggregation,How does diabetes risk vary by medication-adherence level?
+Q56,Comorbidities and Medical History,Difficult,CTE / CASE,Which patients have the greatest comorbidity burden?
+Q57,Comorbidities and Medical History,Difficult,Window Function,"Within each comorbidity count, rank patients by diabetes-risk score."
+Q58,Comorbidities and Medical History,Difficult,VIEW,Create a reusable condition profile and summarise diabetes risk by comorbidity burden.
+Q59,Comorbidities and Medical History,Difficult,CTE / Window Function,Rank countries by the prevalence of two or more recorded comorbidities.
+Q60,Comorbidities and Medical History,Difficult,CTE / JOIN,Compare country comorbidity burden with country metabolic burden.
+Q61,Screening Priorities and Care Planning,Easy,Basic WHERE,Which patients are marked as needing a doctor consultation?
+Q62,Screening Priorities and Care Planning,Easy,Basic WHERE,Which high-risk patients are marked as needing a consultation?
+Q63,Screening Priorities and Care Planning,Easy,Basic WHERE,Which patients have poor medication adherence?
+Q64,Screening Priorities and Care Planning,Easy,Basic WHERE,Which urban patients are high risk?
+Q65,Screening Priorities and Care Planning,Easy,Basic WHERE,Which patients aged 60 or older are high risk?
+Q66,Screening Priorities and Care Planning,Medium,GROUP BY / CASE,What percentage of each risk group is marked as needing a doctor consultation?
+Q67,Screening Priorities and Care Planning,Medium,GROUP BY / Aggregation,How does average risk score vary by work type and residence type?
+Q68,Screening Priorities and Care Planning,Medium,CASE Expression,"Assign each patient a simple screening-priority band from risk, consultation need and adherence."
+Q69,Screening Priorities and Care Planning,Medium,GROUP BY / CASE,Which countries have the largest number of high-risk patients marked for consultation?
+Q70,Screening Priorities and Care Planning,Medium,GROUP BY / HAVING,Which countries have an average risk score of at least 45?
+Q71,Screening Priorities and Care Planning,Difficult,VIEW,Create a reusable screening-priority view and return the 30 highest-priority patients.
+Q72,Screening Priorities and Care Planning,Difficult,RANK Window Function,Rank patients within each country by screening-priority score.
+Q73,Screening Priorities and Care Planning,Difficult,NTILE Window Function,Divide all patients into five risk-score groups and compare consultation rates.
+Q74,Screening Priorities and Care Planning,Difficult,CTE / Exception Analysis,Which moderate-risk patients are not marked for consultation but have multiple additional risk flags?
+Q75,Screening Priorities and Care Planning,Difficult,CTE / JOIN / Window Function,Rank countries by a combined screening burden using high-risk prevalence and average priority score.

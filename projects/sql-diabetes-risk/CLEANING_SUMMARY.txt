@@ -1,0 +1,11 @@
+Shweta Yadav - Option 2 cleaned working data
+Rows: 50000
+Columns used for SQL analysis: 40
+Duplicate Patient_ID: 0
+Missing cells after cleaning: 0
+Text cleanup: leading/trailing spaces removed.
+Numeric missing values: replaced with the median of the corresponding column.
+Categorical missing values: replaced with the most frequent valid category.
+Patient_ID remains unique and the published risk labels/scores are preserved in the working data.
+The source field AI_Health_Recommendation was excluded from the SQL project because it is not needed for the analytical questions.
+All 75 logic-equivalent validation queries executed successfully against this cleaned working file.

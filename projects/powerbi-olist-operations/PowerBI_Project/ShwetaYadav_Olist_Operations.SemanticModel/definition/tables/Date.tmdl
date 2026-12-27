@@ -1,0 +1,75 @@
+/// Continuous calendar used for all time intelligence and chronological slicing.
+table Date
+	lineageTag: 4ec39490-9aee-45d9-a1f1-5942810545b2
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b09580b6-6b48-402b-ac03-5ad29d2fc1e6
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 77c004d1-da6b-4c9a-b0b7-1b01079c4cd0
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: string
+		lineageTag: d1942549-8b45-4724-9bb3-c85b8bde4cd3
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column Month
+		dataType: string
+		lineageTag: 96bb7a39-b60f-45be-8300-910e19c59484
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month Number'
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 841a42bf-6f33-4d29-99e0-1399df28ec45
+		summarizeBy: none
+		sourceColumn: MonthNumber
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: 6afb5722-2cf2-4bf5-ab6b-23a23f8b8dd8
+		summarizeBy: none
+		sourceColumn: YearMonth
+		sortByColumn: 'Year Month Number'
+
+	column 'Year Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ba557b6e-03f7-4d67-8ec6-0688bf2d36bf
+		summarizeBy: none
+		sourceColumn: YearMonthNumber
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    StartDate = #date(2016,1,1),
+				    EndDate = #date(2018,12,31),
+				    DateList = List.Dates(StartDate, Duration.Days(EndDate-StartDate)+1, #duration(1,0,0,0)),
+				    Dates = Table.FromList(DateList, Splitter.SplitByNothing(), {"Date"}),
+				    TypedDate = Table.TransformColumnTypes(Dates,{{"Date", type date}}),
+				    AddedYear = Table.AddColumn(TypedDate,"Year", each Date.Year([Date]), Int64.Type),
+				    AddedQuarter = Table.AddColumn(AddedYear,"Quarter", each "Q" & Text.From(Date.QuarterOfYear([Date])), type text),
+				    AddedMonth = Table.AddColumn(AddedQuarter,"Month", each Date.MonthName([Date]), type text),
+				    AddedMonthNumber = Table.AddColumn(AddedMonth,"MonthNumber", each Date.Month([Date]), Int64.Type),
+				    AddedYearMonth = Table.AddColumn(AddedMonthNumber,"YearMonth", each Date.ToText([Date],"yyyy-MM"), type text),
+				    AddedYearMonthNumber = Table.AddColumn(AddedYearMonth,"YearMonthNumber", each Date.Year([Date])*100+Date.Month([Date]), Int64.Type)
+				in
+				    AddedYearMonthNumber
+

@@ -1,0 +1,8 @@
+Shweta Yadav - SQL Phase 2 Option 2
+
+Selected dataset: Diabetes Risk Prediction Dataset (50K patients)
+Source: https://www.kaggle.com/datasets/mobeenfatimah/diabetes-risk-prediction-dataset-50k-patients
+
+Important: The package includes a deterministic 50,000-row working file built to the published Option 2 schema and documented risk-scoring rules. It is designed for this SQL practice project and is not represented as a byte-for-byte export of the Kaggle-hosted CSV.
+The working file intentionally excludes one derived recommendation-text field because it is not required for the SQL perspectives.
+Cleaning applied: text trimming; duplicate-ID check; median imputation for missing numeric fields; mode imputation for missing categorical fields. Final blank-cell count: 0.

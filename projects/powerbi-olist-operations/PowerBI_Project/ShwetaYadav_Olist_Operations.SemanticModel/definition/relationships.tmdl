@@ -1,0 +1,31 @@
+relationship 'Orders to Customer'
+	fromColumn: 'Order Items'.'Customer ID'
+	toColumn: Customer.'Customer ID'
+
+relationship 'Orders to Product'
+	fromColumn: 'Order Items'.'Product ID'
+	toColumn: Product.'Product ID'
+
+relationship 'Orders to Seller'
+	fromColumn: 'Order Items'.'Seller ID'
+	toColumn: Seller.'Seller ID'
+
+relationship 'Orders to Date'
+	fromColumn: 'Order Items'.'Purchase Date'
+	toColumn: Date.Date
+
+relationship 628b4699-ebf4-451b-a56f-f79ae149ff5e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Order Items'.'Purchase Date Time'
+	toColumn: LocalDateTable_5cacc8ab-2058-41dc-b5ae-d2b3aa92dc7b.Date
+
+relationship 7026dc0b-7442-45bf-a7c2-7a876e3cf526
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Order Items'.'Delivered Date Time'
+	toColumn: LocalDateTable_1417d7e7-8409-4a4c-b961-119670a79a6d.Date
+
+relationship 4ffe5dad-a39d-4d04-be73-0471a878d1c3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Order Items'.'Estimated Delivery Date'
+	toColumn: LocalDateTable_36c79cb9-ca50-45d2-accf-62d431c5fe3a.Date
+

@@ -1,0 +1,41 @@
+Column,Recommended SQL Server Data Type,Description,Missing in working file
+Patient_ID,INT NOT NULL,Unique patient record identifier,0
+Age,"DECIMAL(5,1) NOT NULL",Patient age in years,0
+Gender,NVARCHAR(10) NOT NULL,Patient gender,0
+Country,NVARCHAR(40) NOT NULL,Country of residence,0
+Height_cm,"DECIMAL(6,1) NOT NULL",Height in centimetres,0
+Weight_kg,"DECIMAL(6,1) NOT NULL",Weight in kilograms,0
+BMI,"DECIMAL(6,1) NOT NULL",Body mass index,0
+Waist_Circumference_cm,"DECIMAL(6,1) NOT NULL",Waist circumference in centimetres,0
+Blood_Glucose,"DECIMAL(6,1) NOT NULL",Random blood glucose in mg/dL,0
+HbA1c,"DECIMAL(4,1) NOT NULL",Glycated haemoglobin percentage,0
+Fasting_Blood_Sugar,"DECIMAL(6,1) NOT NULL",Fasting blood sugar in mg/dL,0
+Insulin_Level,"DECIMAL(7,1) NOT NULL",Insulin level,0
+Blood_Pressure_Systolic,INT NOT NULL,Systolic blood pressure,0
+Blood_Pressure_Diastolic,INT NOT NULL,Diastolic blood pressure,0
+Total_Cholesterol,"DECIMAL(6,1) NOT NULL",Total cholesterol,0
+HDL,"DECIMAL(6,1) NOT NULL",HDL cholesterol,0
+LDL,"DECIMAL(6,1) NOT NULL",LDL cholesterol,0
+Triglycerides,"DECIMAL(7,1) NOT NULL",Triglyceride level,0
+Heart_Rate,INT NOT NULL,Heart rate,0
+Physical_Activity_Level,NVARCHAR(12) NOT NULL,"Low, Moderate or High activity",0
+Exercise_Hours_Per_Week,"DECIMAL(5,1) NOT NULL",Weekly exercise hours,0
+Daily_Walking_Minutes,"DECIMAL(6,1) NOT NULL",Average daily walking minutes,0
+Diet_Quality,NVARCHAR(10) NOT NULL,"Poor, Average or Healthy diet",0
+Sugar_Intake_Level,NVARCHAR(10) NOT NULL,"Low, Moderate or High sugar intake",0
+Sleep_Hours,"DECIMAL(4,1) NOT NULL",Average sleep hours,0
+Stress_Level,NVARCHAR(10) NOT NULL,"Low, Moderate or High stress",0
+Smoking_Status,NVARCHAR(10) NOT NULL,"Never, Former or Current smoker",0
+Alcohol_Consumption,NVARCHAR(15) NOT NULL,"Never, Occasionally or Frequently",0
+Family_History_Diabetes,NVARCHAR(3) NOT NULL,Family history indicator,0
+Hypertension,NVARCHAR(3) NOT NULL,Hypertension indicator,0
+Heart_Disease,NVARCHAR(3) NOT NULL,Heart disease indicator,0
+Fatty_Liver,NVARCHAR(3) NOT NULL,Fatty liver indicator,0
+PCOS,NVARCHAR(3) NOT NULL,PCOS indicator,0
+Medication_Adherence,NVARCHAR(10) NOT NULL,"Good, Average or Poor adherence",0
+Work_Type,NVARCHAR(20) NOT NULL,Work category,0
+Residence_Type,NVARCHAR(10) NOT NULL,Urban or Rural residence,0
+Daily_Water_Intake_L,"DECIMAL(4,1) NOT NULL",Daily water intake in litres,0
+Diabetes_Risk_Score,INT NOT NULL,Integrated diabetes risk score 0-100,0
+Doctor_Consultation_Needed,NVARCHAR(3) NOT NULL,Whether consultation is recommended,0
+Diabetes_Risk,NVARCHAR(10) NOT NULL,"Low, Moderate or High risk category",0

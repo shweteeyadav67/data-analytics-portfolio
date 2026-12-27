@@ -1,0 +1,251 @@
+/// Item-level marketplace transactions enriched with order dates, status and order-level review score.
+table 'Order Items'
+	lineageTag: 60d2e302-7a63-4481-8b3d-9f0626109873
+
+	/// Product value before freight.
+	measure 'Product Revenue' = SUM('Order Items'[Price])
+		formatString: R$ #,##0.00
+		displayFolder: Commercial
+		lineageTag: 58733418-4482-47ae-aeb3-e7665f693029
+
+	/// Freight charged across the selected transactions.
+	measure 'Freight Value' = SUM('Order Items'[Freight Amount])
+		formatString: R$ #,##0.00
+		displayFolder: Commercial
+		lineageTag: 6962beb8-61e4-46a4-b265-78c97eb70914
+
+	/// Product value plus freight.
+	measure 'Total Sales Value' = [Product Revenue] + [Freight Value]
+		formatString: R$ #,##0.00
+		displayFolder: Commercial
+		lineageTag: bb8e4e5c-4258-4943-a47c-a7c1f9407d0d
+
+	/// Distinct marketplace orders.
+	measure Orders = DISTINCTCOUNT('Order Items'[Order ID])
+		formatString: #,##0
+		displayFolder: Volume
+		lineageTag: 76f80649-a9c4-430f-8dbb-5e5f1abdff4b
+
+	/// Number of item-level transaction rows.
+	measure 'Items Sold' = COUNTROWS('Order Items')
+		formatString: #,##0
+		displayFolder: Volume
+		lineageTag: be810542-7d7b-4530-9b09-fca721e58321
+
+	/// Average sales value per distinct order.
+	measure 'Average Order Value' = DIVIDE([Total Sales Value], [Orders])
+		formatString: R$ #,##0.00
+		displayFolder: Commercial
+		lineageTag: f9c8d6cd-25a7-4f07-8366-0a223c3444ab
+
+	/// Orders whose final status is delivered.
+	measure 'Delivered Orders' = CALCULATE([Orders], 'Order Items'[Order Status] = "delivered")
+		formatString: #,##0
+		displayFolder: Delivery
+		lineageTag: 8bcd9839-93f3-4aab-92e5-b0c61fe095d0
+
+	/// Delivered orders arriving after the estimated date.
+	measure 'Late Orders' = CALCULATE([Orders], 'Order Items'[Delivery Status] = "Late", 'Order Items'[Order Status] = "delivered")
+		formatString: #,##0
+		displayFolder: Delivery
+		lineageTag: d1c387ea-f220-4827-ac0a-dba8970b48dc
+
+	/// Share of delivered orders arriving after the estimated date.
+	measure 'Late Delivery %' = DIVIDE([Late Orders], [Delivered Orders])
+		formatString: 0.0%
+		displayFolder: Delivery
+		lineageTag: 26694d08-8e95-48c2-8d3b-dc9c903eff02
+
+	/// Share of delivered orders arriving on or before the estimated date.
+	measure 'On-Time Delivery %' = 1 - [Late Delivery %]
+		formatString: 0.0%
+		displayFolder: Delivery
+		lineageTag: 255e6003-50b5-4157-b162-a49df45f9987
+
+	/// Average order review score, evaluated once per order to avoid item weighting.
+	measure 'Average Review Score' = AVERAGEX(VALUES('Order Items'[Order ID]), CALCULATE(MAX('Order Items'[Review Score])))
+		formatString: 0.00
+		displayFolder: Experience
+		lineageTag: 507d8866-18e3-4c6a-bcc6-72909c1f2d1a
+
+	/// Mean elapsed days from purchase to customer delivery for delivered orders.
+	measure 'Average Delivery Days' =
+			AVERAGEX(
+				VALUES('Order Items'[Order ID]),
+				VAR Purchased = CALCULATE(MIN('Order Items'[Purchase Date Time]))
+				VAR Delivered = CALCULATE(MAX('Order Items'[Delivered Date Time]))
+				RETURN IF(NOT ISBLANK(Delivered), DATEDIFF(Purchased, Delivered, DAY))
+			)
+		formatString: 0.0
+		displayFolder: Delivery
+		lineageTag: 3a41cac4-a0f8-48c0-bb99-370198d11ac1
+
+	/// Sales value for the matching period one year earlier.
+	measure 'Sales LY' = CALCULATE([Total Sales Value], SAMEPERIODLASTYEAR('Date'[Date]))
+		formatString: R$ #,##0.00
+		displayFolder: Time Intelligence
+		lineageTag: d8144f08-4a10-4b3e-ae6d-12b7bf98bec5
+
+	/// Percentage change in sales value from the matching prior-year period.
+	measure 'Sales YoY %' = DIVIDE([Total Sales Value] - [Sales LY], [Sales LY])
+		formatString: 0.0%
+		displayFolder: Time Intelligence
+		lineageTag: 3bc8b0e2-9461-4df1-a905-fb2720ce2160
+
+	/// Year-to-date sales value using the dedicated Date table.
+	measure 'Sales YTD' = TOTALYTD([Total Sales Value], 'Date'[Date])
+		formatString: R$ #,##0.00
+		displayFolder: Time Intelligence
+		lineageTag: 6f9745cc-47c7-47ff-9c1e-7d87e5000cfb
+
+	column 'Order ID'
+		dataType: string
+		isHidden
+		lineageTag: 60a5362c-b0a6-46cf-8245-4da2d891cafc
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column 'Order Item Number'
+		dataType: int64
+		isHidden
+		lineageTag: 2548741e-74e6-4c44-8c4e-923acae9fd3f
+		summarizeBy: sum
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product ID'
+		dataType: string
+		isHidden
+		lineageTag: 7f632f8d-1469-4ef8-bf1c-ad48ec7a0e17
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column 'Seller ID'
+		dataType: string
+		isHidden
+		lineageTag: c3cfc231-3c7b-46e6-b81f-3dcdc3d5a6f9
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column 'Customer ID'
+		dataType: string
+		isHidden
+		lineageTag: 061345e0-153b-43e6-9716-cb4cd9f8e84b
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column Price
+		dataType: decimal
+		isHidden
+		lineageTag: 2488c3e1-0e60-4b7e-8104-de66c95e8d7e
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Freight Amount'
+		dataType: decimal
+		isHidden
+		lineageTag: c25ed670-efb9-43b6-97ec-65f14634e689
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Status'
+		dataType: string
+		lineageTag: e8f90266-2b47-46fd-ab90-2b2548984c43
+		summarizeBy: none
+		sourceColumn: order_status
+
+	column 'Purchase Date Time'
+		dataType: dateTime
+		isHidden
+		lineageTag: de7a544d-0552-4f7d-9fcf-93dcd65d7931
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+		variation Variation
+			isDefault
+			relationship: 628b4699-ebf4-451b-a56f-f79ae149ff5e
+			defaultHierarchy: LocalDateTable_5cacc8ab-2058-41dc-b5ae-d2b3aa92dc7b.'Date Hierarchy'
+
+	column 'Purchase Date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a944d4ca-45b7-46f7-95d0-20a4d9f9a53e
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Delivered Date Time'
+		dataType: dateTime
+		isHidden
+		lineageTag: 71844e78-879f-47b2-9a12-f83b3ef04d8c
+		summarizeBy: none
+		sourceColumn: order_delivered_customer_date
+
+		variation Variation
+			isDefault
+			relationship: 7026dc0b-7442-45bf-a7c2-7a876e3cf526
+			defaultHierarchy: LocalDateTable_1417d7e7-8409-4a4c-b961-119670a79a6d.'Date Hierarchy'
+
+	column 'Estimated Delivery Date'
+		dataType: dateTime
+		isHidden
+		lineageTag: 41f88156-370e-462b-894a-f58f12c08887
+		summarizeBy: none
+		sourceColumn: order_estimated_delivery_date
+
+		variation Variation
+			isDefault
+			relationship: 4ffe5dad-a39d-4d04-be73-0471a878d1c3
+			defaultHierarchy: LocalDateTable_36c79cb9-ca50-45d2-accf-62d431c5fe3a.'Date Hierarchy'
+
+	column 'Review Score'
+		dataType: double
+		lineageTag: 635cafa1-b998-4d7c-9002-b14bed1000cb
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Row-level delivery classification used for slicing and operational comparison.
+	column 'Delivery Status' =
+			VAR DeliveredDate = 'Order Items'[Delivered Date Time]
+			VAR EstimatedDate = 'Order Items'[Estimated Delivery Date]
+			RETURN SWITCH(TRUE(), ISBLANK(DeliveredDate), "Not Delivered", DeliveredDate > EstimatedDate, "Late", "On Time")
+		dataType: string
+		lineageTag: d654b30f-a6f1-459c-ad76-2c56eb77da03
+		summarizeBy: none
+
+	partition 'Order Items' = m
+		mode: import
+		source =
+				let
+				    ItemsSource = Csv.Document(Web.Contents("https://raw.githubusercontent.com/olist/work-at-olist-data/master/datasets/olist_order_items_dataset.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    ItemsHeaders = Table.PromoteHeaders(ItemsSource, [PromoteAllScalars=true]),
+				    ItemsTyped = Table.TransformColumnTypes(ItemsHeaders,{{"order_id", type text},{"order_item_id", Int64.Type},{"product_id", type text},{"seller_id", type text},{"shipping_limit_date", type datetime},{"price", Currency.Type},{"freight_value", Currency.Type}}),
+				    ItemsDistinct = Table.Distinct(ItemsTyped,{"order_id","order_item_id"}),
+				    OrdersSource = Csv.Document(Web.Contents("https://raw.githubusercontent.com/olist/work-at-olist-data/master/datasets/olist_orders_dataset.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    OrdersHeaders = Table.PromoteHeaders(OrdersSource, [PromoteAllScalars=true]),
+				    OrdersTyped = Table.TransformColumnTypes(OrdersHeaders,{{"order_id", type text},{"customer_id", type text},{"order_status", type text},{"order_purchase_timestamp", type datetime},{"order_delivered_customer_date", type datetime},{"order_estimated_delivery_date", type datetime}}),
+				    OrdersSelected = Table.SelectColumns(OrdersTyped,{"order_id","customer_id","order_status","order_purchase_timestamp","order_delivered_customer_date","order_estimated_delivery_date"}),
+				    MergedOrders = Table.NestedJoin(ItemsDistinct,{"order_id"},OrdersSelected,{"order_id"},"Order",JoinKind.LeftOuter),
+				    ExpandedOrders = Table.ExpandTableColumn(MergedOrders,"Order",{"customer_id","order_status","order_purchase_timestamp","order_delivered_customer_date","order_estimated_delivery_date"},{"customer_id","order_status","order_purchase_timestamp","order_delivered_customer_date","order_estimated_delivery_date"}),
+				    ReviewsSource = Csv.Document(Web.Contents("https://raw.githubusercontent.com/olist/work-at-olist-data/master/datasets/olist_order_reviews_dataset.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    ReviewsHeaders = Table.PromoteHeaders(ReviewsSource, [PromoteAllScalars=true]),
+				    ReviewsTyped = Table.TransformColumnTypes(ReviewsHeaders,{{"order_id", type text},{"review_score", type number}}),
+				    ReviewsSelected = Table.SelectColumns(ReviewsTyped,{"order_id","review_score"}),
+				    ReviewsGrouped = Table.Group(ReviewsSelected,{"order_id"},{{"review_score", each List.Average(List.RemoveNulls([review_score])), type nullable number}}),
+				    MergedReviews = Table.NestedJoin(ExpandedOrders,{"order_id"},ReviewsGrouped,{"order_id"},"Review",JoinKind.LeftOuter),
+				    ExpandedReviews = Table.ExpandTableColumn(MergedReviews,"Review",{"review_score"},{"review_score"}),
+				    AddedPurchaseDate = Table.AddColumn(ExpandedReviews,"purchase_date", each Date.From([order_purchase_timestamp]), type date),
+				    FinalColumns = Table.SelectColumns(AddedPurchaseDate,{"order_id","order_item_id","product_id","seller_id","customer_id","price","freight_value","order_status","order_purchase_timestamp","purchase_date","order_delivered_customer_date","order_estimated_delivery_date","review_score"})
+				in
+				    FinalColumns
+

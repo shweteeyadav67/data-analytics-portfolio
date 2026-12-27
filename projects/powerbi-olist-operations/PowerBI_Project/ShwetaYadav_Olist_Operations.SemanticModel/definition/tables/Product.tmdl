@@ -1,0 +1,41 @@
+/// Product dimension enriched with English category names from the translation lookup.
+table Product
+	lineageTag: 295f591d-22af-4b1e-ab10-4fd0934624b9
+
+	column 'Product ID'
+		dataType: string
+		isHidden
+		lineageTag: 57d8ea4f-6f81-4215-9a70-a21576d38829
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column 'Product Category'
+		dataType: string
+		lineageTag: a56d30fb-c83d-4716-9bf1-bfc2c3baff87
+		summarizeBy: none
+		sourceColumn: product_category
+
+	column 'Product Weight Grams'
+		dataType: int64
+		lineageTag: fefeb0d1-e085-476b-a44a-c53af502c8b1
+		summarizeBy: average
+		sourceColumn: product_weight_g
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    ProductSource = Csv.Document(Web.Contents("https://raw.githubusercontent.com/olist/work-at-olist-data/master/datasets/olist_products_dataset.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    ProductHeaders = Table.PromoteHeaders(ProductSource, [PromoteAllScalars=true]),
+				    ProductTyped = Table.TransformColumnTypes(ProductHeaders,{{"product_id", type text},{"product_category_name", type text},{"product_weight_g", Int64.Type}}),
+				    TranslationSource = Csv.Document(Web.Contents("https://raw.githubusercontent.com/olist/work-at-olist-data/master/datasets/product_category_name_translation.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    TranslationHeaders = Table.PromoteHeaders(TranslationSource, [PromoteAllScalars=true]),
+				    TranslationTyped = Table.TransformColumnTypes(TranslationHeaders,{{"product_category_name", type text},{"product_category_name_english", type text}}),
+				    MergedTranslation = Table.NestedJoin(ProductTyped,{"product_category_name"},TranslationTyped,{"product_category_name"},"Translation",JoinKind.LeftOuter),
+				    ExpandedTranslation = Table.ExpandTableColumn(MergedTranslation,"Translation",{"product_category_name_english"},{"product_category"}),
+				    FilledCategories = Table.ReplaceValue(ExpandedTranslation,null,"Untranslated / Unknown",Replacer.ReplaceValue,{"product_category"}),
+				    SelectedColumns = Table.SelectColumns(FilledCategories,{"product_id","product_category","product_weight_g"}),
+				    DistinctProducts = Table.Distinct(SelectedColumns,{"product_id"})
+				in
+				    DistinctProducts
+

@@ -1,0 +1,52 @@
+/// Marketplace customer and delivery-location dimension at customer-order identifier grain.
+table Customer
+	lineageTag: 25eda2aa-9c88-4da7-829e-5f72f5c0ee45
+
+	/// Distinct marketplace customers using the stable customer identifier.
+	measure Customers = DISTINCTCOUNT(Customer[Customer Unique ID])
+		formatString: #,##0
+		displayFolder: Volume
+		lineageTag: a2036c61-8dac-4667-ac4a-7b2710e365de
+
+	column 'Customer ID'
+		dataType: string
+		isHidden
+		lineageTag: 5d3665a3-51a0-46a4-93f3-4bb71f8c804d
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column 'Customer Unique ID'
+		dataType: string
+		isHidden
+		lineageTag: cdfc2942-3896-4ba2-8ae8-1121d288cac0
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column 'Customer City'
+		dataType: string
+		lineageTag: 1a1ba4c1-9121-44f4-87f9-a99389e87fc6
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: customer_city
+
+	column 'Customer State'
+		dataType: string
+		lineageTag: f89fd245-e8aa-4f3c-8215-23fcdb2ab2e9
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/olist/work-at-olist-data/master/datasets/olist_customers_dataset.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    TypedColumns = Table.TransformColumnTypes(PromotedHeaders,{{"customer_id", type text},{"customer_unique_id", type text},{"customer_city", type text},{"customer_state", type text}}),
+				    SelectedColumns = Table.SelectColumns(TypedColumns,{"customer_id","customer_unique_id","customer_city","customer_state"}),
+				    DistinctCustomers = Table.Distinct(SelectedColumns,{"customer_id"})
+				in
+				    DistinctCustomers
+
+	annotation PBI_ResultType = Table
+
